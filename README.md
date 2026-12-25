@@ -4,10 +4,12 @@ This public repository contains versioned firmware binaries and the Windows upda
 
 ## Download and use the Windows updater
 
-1. Download `ANENJI-Windows-Updater.zip` from the [latest updater release](https://github.com/eco-nrg/anenji-firmware/releases/latest).
+1. Download `ANENJI-Windows-Updater.zip` from the [RS-232 updater release](https://github.com/eco-nrg/anenji-firmware/releases/tag/rs232-6200-v1.0.2).
 2. Extract the ZIP and open `INSTRUCTIONS-RU.md`.
 3. Connect the ESP32 to the Windows computer by USB and start `ANENJI-Updater.exe`.
 4. Choose the ESP32's COM port, click **Обновить прошивку**, and wait for the success message.
+
+The RS-485 11 kW kit is in the [separate branch](https://github.com/eco-nrg/anenji-firmware/tree/anenji-rs485-11kw/rs485-11kw).
 
 The ZIP also contains `firmware.bin` for manual flashing and a separate Arduino IDE guide. Install the USB serial driver first if Windows does not show a COM port.
 
