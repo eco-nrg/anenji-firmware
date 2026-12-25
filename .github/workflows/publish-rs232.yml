@@ -1,0 +1,42 @@
+name: Publish RS232 Windows kit
+on:
+  push:
+    branches: [main]
+    paths:
+      - "rs232-6200-updater/**"
+      - ".github/workflows/publish-rs232.yml"
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build Windows updater
+        shell: pwsh
+        run: |
+          python -m pip install pyinstaller pyserial esptool==4.8.1
+          python -m PyInstaller --onefile --console --name esptool-runner --collect-all esptool rs232-6200-updater/esptool_runner.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m PyInstaller --onefile --windowed --name ANENJI-Updater --add-binary "dist/esptool-runner.exe;." rs232-6200-updater/flash_gui.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          New-Item -ItemType Directory -Force package | Out-Null
+          Copy-Item dist/ANENJI-Updater.exe package/
+          Copy-Item v1.0.2/firmware.bin package/
+          Copy-Item rs232-6200-updater/README-RU.md package/INSTRUCTIONS-RU.md
+          Copy-Item rs232-6200-updater/MANUAL-ARDUINO-IDE-RU.md package/
+          Compress-Archive -Path package/* -DestinationPath ANENJI-Windows-Updater.zip
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          gh release view rs232-6200-v1.0.2
+          if ($LASTEXITCODE -ne 0) {
+            gh release create rs232-6200-v1.0.2 --target main --title "ANENJI RS-232 6.2 kW v1.0.2" --notes "Windows updater and application firmware for ANJ-6200W-48V-W."
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+          gh release upload rs232-6200-v1.0.2 ANENJI-Windows-Updater.zip --clobber
