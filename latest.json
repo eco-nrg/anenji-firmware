@@ -1,7 +1,7 @@
 {
   "model": "ANJ-6200W-48V-W",
-  "version": "1.0.1",
-  "firmware_path": "v1.0.1/firmware.bin",
+  "version": "1.0.2",
+  "firmware_path": "v1.0.2/firmware.bin",
   "flash_offset": "0x10000",
-  "sha256": "a5933d04a317eeea75ca7528af5c779dab92f0b724eddc035b675204ff91e6c0"
+  "sha256": "18ffb1982bef14def9c1227dfd707f6f977262e27e0e6644207f028a6c99f421"
 }
