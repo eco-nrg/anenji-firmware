@@ -132,6 +132,7 @@ class Updater(tk.Tk):
         for widget in (self.start, self.refresh, self.mode):
             widget.configure(state="disabled")
         self.ports.configure(state="disabled")
+        self.progress.configure(mode="indeterminate", value=0)
         self.progress.start(12)
         self.status.set("Загружаю и проверяю файлы с GitHub…")
         threading.Thread(target=self.worker, args=(runner, device, full), daemon=True).start()
@@ -171,6 +172,7 @@ class Updater(tk.Tk):
                 else:
                     self.busy = False
                     self.progress.stop()
+                    self.progress.configure(mode="determinate", maximum=100, value=100 if kind == "done" else 0)
                     for widget in (self.start, self.refresh, self.mode):
                         widget.configure(state="normal")
                     self.ports.configure(state="readonly")

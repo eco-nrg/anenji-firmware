@@ -1,25 +1,11 @@
-# ANENJI stand firmware releases
+# ANENJI RS485 — 11 кВт
 
-This public repository contains versioned firmware binaries and the Windows updater for the ESP32 telemetry stand. The updater downloads the current firmware from `latest.json` when the user clicks its update button.
+Эта ветка `anenji-rs485-11kw` содержит только файлы RS485 для ANJ-HHS-11KW-48V-WIFI.
 
-## Download and use the Windows updater
+- [Манифест и версии](rs485-11kw/latest.json)
+- [Исходники Windows-обновлятора](rs485-11kw/updater)
+- [Инструкция](rs485-11kw/INSTALL-RU.md)
+- [Скачать Windows-обновлятор RS485](https://github.com/eco-nrg/anenji-firmware/releases/tag/rs485-11kw-v1.0.1)
+- [Исходники ESP32 и корпус](https://github.com/eco-nrg/happy-tree-friends/tree/anenji-rs485-11kw)
 
-1. Download `ANENJI-Windows-Updater.zip` from the [latest updater release](https://github.com/eco-nrg/anenji-firmware/releases/latest).
-2. Extract the ZIP and open `INSTRUCTIONS-RU.md`.
-3. Connect the ESP32 to the Windows computer by USB and start `ANENJI-Updater.exe`.
-4. Choose the ESP32's COM port, click **Обновить прошивку**, and wait for the success message.
-
-The ZIP also contains `firmware.bin` for manual flashing and a separate Arduino IDE guide. Install the USB serial driver first if Windows does not show a COM port.
-
-## Publish a new version
-
-1. Add the compiled application binary at a new immutable path such as `v1.0.2/firmware.bin`.
-2. Calculate its SHA-256 digest.
-3. Update `latest.json` with the model, version, relative binary path, fixed flash offset `0x10000`, and SHA-256.
-4. Commit and push. The Windows updater fetches `latest.json` over HTTPS, verifies the model, offset, and digest, then writes the binary to the ESP32.
-
-Never replace a binary in an existing version folder. Keep earlier folders for rollback/reference. Do not publish bootloader or partition-table images here: the updater writes the application only and must preserve the stand's LittleFS log.
-
-## Current image
-
-`v1.0.2/firmware.bin` is the current ESP32 application for the ANENJI ANJ-6200W-48V-W telemetry stand. It is written at flash address `0x10000` on the existing ESP32 partition layout.
+RS232 находится в отдельной ветке [main](https://github.com/eco-nrg/anenji-firmware/tree/main). Обновлятор RS485 читает манифест этой ветки и проверяет модель, адреса и SHA-256 образов.
